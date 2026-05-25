@@ -1,0 +1,24 @@
+[
+  {
+    "id": 1779715939615,
+    "paciente": "vtgtgg",
+    "cpf": "34343443",
+    "tipoExame": "Raio-X",
+    "nomeArquivo": "1779715939605-Captura de tela 2026-01-30 104926.png",
+    "nomeOriginal": "Captura de tela 2026-01-30 104926.png",
+    "tamanho": "0.01 MB",
+    "mimeType": "image/png",
+    "dataUpload": "25/05/2026, 10:32:19"
+  },
+  {
+    "id": 1779716013356,
+    "paciente": "pedrotaaa",
+    "cpf": "45545454554",
+    "tipoExame": "Raio-X",
+    "nomeArquivo": "1779716013337-Captura de tela 2026-01-30 110457.png",
+    "nomeOriginal": "Captura de tela 2026-01-30 110457.png",
+    "tamanho": "0.01 MB",
+    "mimeType": "image/png",
+    "dataUpload": "25/05/2026, 10:33:33"
+  }
+]

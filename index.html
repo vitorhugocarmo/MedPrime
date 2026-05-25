@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediVault - Sistema de Gestão de Laudos e Exames</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <aside>
+        <div class="logo">
+            <i class="fa-solid fa-heart-pulse"></i>
+            <span>MedPrime</span>
+        </div>
+        <ul class="menu-items">
+            <li><a href="#" class="active"><i class="fa-solid fa-folder-open"></i> Exames e Laudos</a></li>
+            <li><a href="#"><i class="fa-solid fa-user-injured"></i> Pacientes</a></li>
+            <li><a href="#"><i class="fa-solid fa-gear"></i> Configurações</a></li>
+        </ul>
+    </aside>
+
+    <main>
+        <header>
+            <h1>Armazenamento de Exames</h1>
+            
+
+        <div class="dashboard-grid">
+            
+            <div class="card">
+                <div class="card-title">
+                    <i class="fa-solid fa-id-card" style="color: var(--primary)"></i>
+                    Metadados do Paciente
+                </div>
+                <form id="medicalForm">
+                    <div class="form-group">
+                        <label for="patientName">Nome Completo do Paciente</label>
+                        <input type="text" id="patientName" placeholder="Ex: João Silva Sauro" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="patientId">CPF / Identificação</label>
+                            <input type="text" id="patientId" placeholder="000.000.000-00" maxlength="14" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="examType">Tipo de Exame</label>
+                            <select id="examType" required>
+                                <option value="">Selecione...</option>
+                                <option value="Raio-X">Raio-X</option>
+                                <option value="Ressonância">Ressonância</option>
+                                <option value="Tomografia">Tomografia</option>
+                                <option value="Exame de Sangue">Exame de Sangue</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-top: 1.5rem;">
+                        <button type="submit" class="btn" id="btnSave">
+                            <i class="fa-solid fa-floppy-disk"></i> Salvar Registro Clínico
+                        </button>
+                    </div>
+                </form>
+                <div id="formAlert" class="alert"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">
+                    <i class="fa-solid fa-cloud-arrow-up" style="color: var(--primary)"></i>
+                    Upload do Arquivo Clínico
+                </div>
+                
+                <div class="dropzone" id="dropzone">
+                    <i class="fa-solid fa-file-medical"></i>
+                    <p><strong>Clique para fazer upload</strong> ou arraste o arquivo aqui</p>
+                    <p class="allowed-types">Apenas arquivos PDF, JPG ou PNG (Máx: 5MB)</p>
+                    <input type="file" id="fileInput" style="display: none" accept=".pdf, .jpg, .jpeg, .png">
+                </div>
+
+                <div id="filePreview" style="margin-top: 1rem; display: none; font-size: 0.85rem; color: var(--text-muted);">
+                    <i class="fa-solid fa-paperclip"></i> <span id="fileNameDisplay">arquivo.pdf</span>
+                </div>
+
+                <div id="uploadAlert" class="alert"></div>
+            </div>
+
+            <div class="card file-list">
+                <div class="card-title">
+                    <i class="fa-solid fa-database" style="color: var(--primary)"></i>
+                    Repositório de Exames Salvos 
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Paciente</th>
+                                <th>Tipo de Exame</th>
+                                <th>Nome do Arquivo</th>
+                                <th>Formato</th>
+                                <th>Tamanho</th>
+                                <th>Data de Upload</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="examTableBody">
+                            <tr>
+                                <td colspan="7" style="text-align: center; color: var(--text-muted);">Nenhum exame armazenado até o momento.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
